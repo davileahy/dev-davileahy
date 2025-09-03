@@ -21,6 +21,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Smooth anchor scrolling for single page navigation */
+html { scroll-behavior: smooth; }
+
+section { padding-top: 96px; padding-bottom: 96px; }
+
+/* Typewriter cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 8px;
+  background: var(--brand, #3f7be6);
+  margin-left: 6px;
+  animation: blink 1s steps(1) infinite;
+  vertical-align: bottom;
+  border-radius: 2px;
+}
+
+@keyframes blink {
+  0% { opacity: 1 }
+  50% { opacity: 0 }
+  100% { opacity: 1 }
+}
+
 a { color: var(--brand); font-weight: 600; }
 a:hover { color: #2f66d1; text-decoration: none; }
 

@@ -1,6 +1,5 @@
 
 import { ChakraProvider, extendTheme, Box, Flex } from '@chakra-ui/react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './components/Home';
@@ -10,8 +9,8 @@ import Contato from './components/Contato';
 
 const theme = extendTheme({
   config: {
-    initialColorMode: 'system',
-    useSystemColorMode: true,
+  initialColorMode: 'dark',
+  useSystemColorMode: false,
   },
   fonts: {
     heading: 'Fira Mono, Menlo, Monaco, Consolas, monospace',
@@ -81,20 +80,25 @@ const theme = extendTheme({
 function App() {
   return (
     <ChakraProvider theme={theme}>
-      <Router>
-        <Flex direction="column" minH="100vh" w="100%" m={0} p={0}>
-          <Header />
-          <Box as="main" flex="1" w="100%">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projetos" element={<Projetos />} />
-              <Route path="/sobre" element={<Sobre />} />
-              <Route path="/contato" element={<Contato />} />
-            </Routes>
+      <Flex direction="column" minH="100vh" w="100%" m={0} p={0}>
+        <Header />
+        <Box as="main" flex="1" w="100%">
+          {/* Single page sections rendered in order; header will smooth-scroll to ids */}
+          <Box as="section" id="home">
+            <Home />
           </Box>
-          <Footer />
-        </Flex>
-      </Router>
+          <Box as="section" id="sobre">
+            <Sobre />
+          </Box>
+          <Box as="section" id="projetos">
+            <Projetos />
+          </Box>
+          <Box as="section" id="contato">
+            <Contato />
+          </Box>
+        </Box>
+        <Footer />
+      </Flex>
     </ChakraProvider>
   );
 }
